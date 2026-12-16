@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="books-page">
+
+    <div class="books-header">
+
+        <p class="section-small">CATEGORY</p>
+
+        <h1>{{ category.name }} <span>Books</span></h1>
+
+        <p>
+            {{ category.description }}
+        </p>
+
+    </div>
+
+
+    <div class="books-grid">
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            <div class="book-cover">
+
+                {% if book.cover_image %}
+
+                    <img
+                        src="{{ book.cover_image.url }}"
+                        alt="{{ book.title }}"
+                    >
+
+                {% else %}
+
+                    <div class="no-cover">
+                        📚
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="book-info">
+
+                <span class="book-category">
+                    {{ book.category.name }}
+                </span>
+
+                <h2>{{ book.title }}</h2>
+
+                <p class="book-author">
+                    By {{ book.author }}
+                </p>
+
+                <p class="book-isbn">
+                    ISBN: {{ book.isbn }}
+                </p>
+
+                <div class="book-availability">
+
+                    {% if book.available_copies > 0 %}
+
+                        <span class="available">
+                            Available
+                        </span>
+
+                    {% else %}
+
+                        <span class="unavailable">
+                            Not Available
+                        </span>
+
+                    {% endif %}
+
+                    <span>
+                        {{ book.available_copies }}/{{ book.total_copies }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-books">
+
+            <h2>No books in this category</h2>
+
+            <p>
+                Books added to this category will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

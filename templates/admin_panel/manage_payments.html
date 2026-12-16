@@ -1,0 +1,127 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block content %}
+
+<section class="admin-page">
+
+    <div class="admin-container">
+
+        <div class="admin-header">
+            <h1>Manage Payments</h1>
+            <p>View and manage library rental payments.</p>
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Book</th>
+                        <th>Rental Days</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Payment Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+
+                    <tr>
+
+                        <td>
+                            {{ payment.user.username }}
+                        </td>
+
+                        <td>
+                            {{ payment.book.title }}
+                        </td>
+
+                        <td>
+                            {{ payment.rental_days }} days
+                        </td>
+
+                        <td>
+                            ₹{{ payment.amount }}
+                        </td>
+
+                        <td>
+
+                            {% if payment.payment_status == 'paid' %}
+
+                                <span class="status-badge paid">
+                                    Paid
+                                </span>
+
+                            {% elif payment.payment_status == 'pending' %}
+
+                                <span class="status-badge pending">
+                                    Pending
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge failed">
+                                    Failed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ payment.payment_date|date:"d M Y, h:i A" }}
+                        </td>
+                        <td>
+
+    {% if payment.payment_status == 'pending' %}
+
+        <form
+            method="POST"
+            action="{% url 'confirm_payment' payment.id %}"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="confirm-payment-btn"
+            >
+                Confirm Payment
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <span>—</span>
+
+    {% endif %}
+
+</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No payments found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

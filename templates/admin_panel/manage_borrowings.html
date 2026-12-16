@@ -1,0 +1,109 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block content %}
+
+<section class="admin-page">
+
+    <div class="admin-container">
+
+        <div class="admin-header">
+            <h1>Manage Borrowings</h1>
+            <p>View all borrowed and returned books.</p>
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Book</th>
+                        <th>Borrowed Date</th>
+                        <th>Due Date</th>
+                        <th>Actual Return</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for borrowing in borrowings %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ borrowing.user.username }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ borrowing.book.title }}
+                        </td>
+
+                        <td>
+                            {{ borrowing.borrowed_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ borrowing.return_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {% if borrowing.actual_return_date %}
+                                {{ borrowing.actual_return_date|date:"d M Y" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+{% if borrowing.status == 'returned' %}
+
+    <span class="user-type teacher">
+        Returned
+    </span>
+
+{% elif borrowing.return_date < today %}
+
+    <span class="user-type overdue">
+        Overdue
+    </span>
+
+{% else %}
+
+    <span class="user-type student">
+        Borrowed
+    </span>
+
+
+{% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td
+                            colspan="6"
+                            class="empty-message"
+                        >
+                            No borrowing records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+from django.urls import path
+
+from .views import (
+    admin_login,
+    admin_dashboard,
+    admin_logout,
+    add_book,
+    manage_categories,
+    add_category,
+    manage_books,
+    edit_book,
+    manage_payments,
+    manage_fine_payments,confirm_fine_payment,
+    delete_book,
+    confirm_payment,
+    manage_users,
+    edit_user,
+    delete_user,
+    library_settings,
+    manage_borrowings
+)
+
+urlpatterns = [
+    path(
+    'books/',
+    manage_books,
+    name='manage_books'
+),
+path(
+    'library-settings/',
+    library_settings,
+    name='library_settings'
+),
+path(
+    'borrowings/',
+    manage_borrowings,
+    name='manage_borrowings'
+),
+path(
+    'payments/',
+    manage_payments,
+    name='manage_payments'
+),
+path(
+    'users/',
+    manage_users,
+    name='manage_users'
+),
+
+path(
+    'users/<int:user_id>/edit/',
+    edit_user,
+    name='edit_user'
+),
+
+path(
+    'users/<int:user_id>/delete/',
+    delete_user,
+    name='delete_user'
+),
+path(
+    'payments/<int:payment_id>/confirm/',
+    confirm_payment,
+    name='confirm_payment'
+),
+path(
+    'books/<int:book_id>/delete/',
+    delete_book,
+    name='delete_book'
+),
+path(
+    'books/<int:book_id>/edit/',
+    edit_book,
+    name='edit_book'
+),
+path(
+    'books/add/',
+    add_book,
+    name='add_book'
+),
+path(
+    'categories/',
+    manage_categories,
+    name='manage_categories'
+),
+
+path(
+    'categories/add/',
+    add_category,
+    name='add_category'
+),
+    path(
+        '',
+        admin_login,
+        name='admin_login'
+    ),
+
+    path(
+        'dashboard/',
+        admin_dashboard,
+        name='admin_dashboard'
+    ),
+    path(
+    'dashboard/',
+    admin_dashboard,
+    name='admin_dashboard'
+),
+path(
+    'fine-payments/',
+    manage_fine_payments,
+    name='manage_fine_payments'
+),
+path(
+    'fine-payments/<int:fine_payment_id>/confirm/',
+    confirm_fine_payment,
+    name='confirm_fine_payment'
+),
+    path(
+        'logout/',
+        admin_logout,
+        name='admin_logout'
+    ),
+
+]

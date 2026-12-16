@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ==============================
+     ABOUT HERO
+============================== -->
+
+<section class="about-hero">
+
+    <div class="about-hero-overlay"></div>
+
+    <div class="about-hero-content">
+
+        <p>ABOUT OUR LIBRARY</p>
+
+        <h1>
+            About Our
+            <span>Digital Library</span>
+        </h1>
+
+        <div class="about-line"></div>
+
+        <p class="about-hero-description">
+            A modern and accessible platform to explore, borrow
+            and manage books for the Sankalchand Patel University
+            community.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     OUR STORY
+============================== -->
+
+<section class="about-story">
+
+    <div class="story-image">
+
+        <img
+            src="{% static 'images\about2.jpg' %}"
+            alt="University Digital Library"
+        >
+
+    </div>
+
+
+    <div class="story-content">
+
+        <p class="about-label">
+            OUR STORY
+        </p>
+
+        <h2>
+            Empowering Knowledge
+            <span>for a Brighter Tomorrow</span>
+        </h2>
+
+        <p>
+            The Sankalchand Patel University Digital Library is
+            designed to provide a seamless and organized platform
+            for students, teachers and staff to access a wide
+            range of academic and reference books.
+        </p>
+
+        <p>
+            Our goal is to make learning resources easily available,
+            promote a reading culture and support the academic growth
+            of our university community.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     STATISTICS
+============================== -->
+
+<section class="about-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📖
+        </div>
+
+        <div>
+            <h3>5,000+</h3>
+            <p>Books Available</p>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon gold">
+            👥
+        </div>
+
+        <div>
+            <h3>2,500+</h3>
+            <p>Registered Users</p>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📚
+        </div>
+
+        <div>
+            <h3>20+</h3>
+            <p>Categories</p>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon gold">
+            🎓
+        </div>
+
+        <div>
+            <h3>24/7</h3>
+            <p>Access Anytime</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     MISSION VISION VALUES
+============================== -->
+
+<section class="about-values">
+
+    <div class="values-heading">
+
+        <p>
+            OUR VALUES
+        </p>
+
+        <h2>
+            Our Mission, Vision and Values
+        </h2>
+
+    </div>
+
+
+    <div class="values-grid">
+
+
+        <!-- MISSION -->
+
+        <div class="value-card mission">
+
+            <div class="value-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <h3>
+                    Our Mission
+                </h3>
+
+                <p>
+                    To provide an efficient, user-friendly and
+                    accessible digital library system that supports
+                    the academic and research needs of our
+                    university community.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- VISION -->
+
+        <div class="value-card vision">
+
+            <div class="value-icon">
+                👁
+            </div>
+
+            <div>
+
+                <h3>
+                    Our Vision
+                </h3>
+
+                <p>
+                    To be a leading digital library platform that
+                    empowers learners with knowledge, promotes
+                    lifelong learning and contributes to academic
+                    excellence.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- VALUES -->
+
+        <div class="value-card values">
+
+            <div class="value-icon">
+                💎
+            </div>
+
+            <div>
+
+                <h3>
+                    Our Values
+                </h3>
+
+                <ul>
+
+                    <li>Accessibility for all</li>
+
+                    <li>Academic integrity</li>
+
+                    <li>Continuous improvement</li>
+
+                    <li>User-focused service</li>
+
+                    <li>Commitment to knowledge sharing</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     CTA
+============================== -->
+
+<section class="about-cta">
+
+    <div class="cta-icon">
+        📖
+    </div>
+
+    <div class="cta-content">
+
+        <h2>
+            Join Our Library Community
+        </h2>
+
+        <p>
+            Explore thousands of books and start your learning
+            journey today.
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'books' %}"
+        class="cta-button"
+    >
+        Browse Books →
+    </a>
+
+</section>
+
+{% endblock %}

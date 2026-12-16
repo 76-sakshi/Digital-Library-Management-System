@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="payment-page">
+
+    <div class="payment-container">
+
+        <div class="payment-header">
+
+            <h1>
+                Fine Payment
+            </h1>
+
+            <p>
+                Complete your overdue fine payment at the library.
+            </p>
+
+        </div>
+
+
+        <div class="payment-grid">
+
+
+            <!-- BOOK DETAILS -->
+
+            <div class="payment-card">
+
+                <div class="payment-card-header">
+
+                    <span class="payment-icon">
+                        📚
+                    </span>
+
+                    <h2>
+                        Book Details
+                    </h2>
+
+                </div>
+
+
+                <h3>
+                    {{ book.title }}
+                </h3>
+
+
+                <div class="book-payment-details">
+
+                    <div>
+
+                        <span>
+                            Author
+                        </span>
+
+                        <strong>
+                            {{ book.author }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Due Date
+                        </span>
+
+                        <strong>
+                            {{ borrowing.return_date|date:"d M Y" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Returned Date
+                        </span>
+
+                        <strong>
+                            {{ borrowing.actual_return_date|date:"d M Y" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Fine
+                        </span>
+
+                        <strong>
+                            ₹{{ fine_payment.amount }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT DETAILS -->
+
+            <div class="payment-card">
+
+                <div class="payment-card-header">
+
+                    <span class="payment-icon">
+                        💳
+                    </span>
+
+                    <h2>
+                        Payment Details
+                    </h2>
+
+                </div>
+
+
+                <div class="payment-total">
+
+                    <span>
+                        Total Fine
+                    </span>
+
+                    <strong>
+                        ₹{{ fine_payment.amount }}
+                    </strong>
+
+                </div>
+
+
+                <div class="pay-library-box">
+
+                    <div class="pay-library-icon">
+                        🏦
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Pay at Library
+                        </h3>
+
+                        <p>
+                            Please visit the library counter
+                            and pay your overdue fine.
+                        </p>
+
+                        <p>
+
+                            You can pay by
+                            <strong>Cash</strong>
+                            or by scanning the
+                            library's
+                            <strong>UPI QR Code</strong>.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="payment-pending">
+
+                    <span class="pending-dot"></span>
+
+                    <strong>
+                        Payment Pending
+                    </strong>
+
+                </div>
+
+
+                <p class="payment-message">
+
+                    Your fine payment request has been
+                    created. The librarian will confirm
+                    your payment after you pay at the
+                    library counter.
+
+                </p>
+
+
+                <a
+                    href="{% url 'my_borrowings' %}"
+                    class="payment-back-btn"
+                >
+                    Back to My Borrowings
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

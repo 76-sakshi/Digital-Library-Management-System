@@ -1,0 +1,52 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+
+{% block content %}
+
+<section class="admin-login-page">
+
+    <div class="admin-login-card">
+
+        <div class="admin-login-icon">
+            🔐
+        </div>
+
+        <h1>Admin Login</h1>
+
+        <p>
+            Library Management System
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter admin username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter admin password"
+                required
+            >
+
+            <button type="submit">
+                Login to Admin Panel
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

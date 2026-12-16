@@ -1,0 +1,303 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+
+{% block content %}
+
+<section class="admin-books-page">
+
+    <div class="admin-books-container">
+
+        <!-- Header -->
+
+        <div class="admin-books-header">
+
+            <div>
+
+                <p class="admin-label">
+                    LIBRARY MANAGEMENT
+                </p>
+
+                <h1>
+                    Manage <span>Books</span>
+                </h1>
+
+                <p>
+                    View and manage all books in your digital library.
+                </p>
+
+            </div>
+
+            <div class="admin-books-header-buttons">
+
+                <a
+                    href="{% url 'admin_dashboard' %}"
+                    class="back-dashboard-btn"
+                >
+                    ← Dashboard
+                </a>
+
+                <a
+                    href="{% url 'add_book' %}"
+                    class="add-book-admin-btn"
+                >
+                    + Add Book
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Book List -->
+
+        <div class="admin-books-card">
+
+            <div class="admin-books-card-header">
+
+                <div>
+                    <h2>All Books</h2>
+
+                    <p>
+                        Books currently stored in the library database.
+                    </p>
+                </div>
+
+                <div class="admin-book-count">
+                    {{ books|length }} Books
+                </div>
+
+            </div>
+
+
+            <div class="admin-books-table-wrapper">
+
+                <table class="admin-books-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Book</th>
+
+                            <th>Author</th>
+                            <th>Edition</th>
+                            <th>Category</th>
+
+                            <th>Copies</th>
+
+                            <th>Rental</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for book in books %}
+
+                        <tr>
+
+                            <!-- Number -->
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+
+                            <!-- Book -->
+
+                            <td>
+
+                                <div class="admin-book-info">
+
+                                    {% if book.cover_image %}
+
+                                        <img
+                                            src="{{ book.cover_image.url }}"
+                                            alt="{{ book.title }}"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="admin-no-book-image">
+                                            📚
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <div>
+
+                                        <strong>
+                                            {{ book.title }}
+                                        </strong>
+
+                                        <small>
+                                            ISBN: {{ book.isbn }}
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Author -->
+
+                            <td>
+                                {{ book.author }}
+                            </td>
+                            <td>
+                                {{ book.edition|default:"Not specified" }}
+                            </td>
+
+                            <!-- Category -->
+
+                            <td>
+
+                                <span class="admin-category-badge">
+                                    {{ book.category.name }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Copies -->
+
+                            <td>
+
+                                <div class="admin-copies">
+
+                                    <strong>
+                                        {{ book.available_copies }}
+                                    </strong>
+
+                                    <span>
+                                        / {{ book.total_copies }}
+                                    </span>
+
+                                </div>
+
+                                {% if book.available_copies > 0 %}
+
+                                    <small class="available-text">
+                                        Available
+                                    </small>
+
+                                {% else %}
+
+                                    <small class="unavailable-text">
+                                        Not Available
+                                    </small>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Rental -->
+
+                            <td>
+
+                                <strong class="admin-rental-price">
+                                    ₹{{ book.rental_price }}
+                                </strong>
+
+                                <small>
+                                    / {{ book.rental_period_days }} days
+                                </small>
+
+                            </td>
+
+
+                            <!-- Actions -->
+
+                            <td>
+
+                                <div class="admin-book-actions">
+
+                                    <a
+                                        href="{% url 'edit_book' book.id %}"
+                                        class="edit-book-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+    method="POST"
+    action="{% url 'delete_book' book.id %}"
+    style="display: inline;"
+    onsubmit="return confirm('Are you sure you want to delete this book?');"
+>
+
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="delete-book-btn"
+    >
+        Delete
+    </button>
+
+</form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="empty-books-admin"
+                            >
+
+                                <div>
+                                    📚
+                                </div>
+
+                                <h3>
+                                    No Books Found
+                                </h3>
+
+                                <p>
+                                    Add your first book to the library.
+                                </p>
+
+                                <a
+                                    href="{% url 'add_book' %}"
+                                    class="add-book-admin-btn"
+                                >
+                                    + Add Book
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

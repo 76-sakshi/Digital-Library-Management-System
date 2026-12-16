@@ -1,0 +1,178 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block content %}
+
+<section class="admin-page">
+
+    <div class="admin-container">
+
+        <div class="admin-header">
+
+            <h1>
+                Fine Payments
+            </h1>
+
+            <p>
+                View and confirm overdue fine payments.
+            </p>
+
+        </div>
+
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>User</th>
+
+                        <th>Book</th>
+
+                        <th>Fine Amount</th>
+
+                        <th>Payment Date</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for fine_payment in fine_payments %}
+
+                    <tr>
+
+                        <!-- USER -->
+
+                        <td>
+
+                            <strong>
+                                {{ fine_payment.user.username }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- BOOK -->
+
+                        <td>
+
+                            {{ fine_payment.borrowing.book.title }}
+
+                        </td>
+
+
+                        <!-- AMOUNT -->
+
+                        <td>
+
+                            <strong style="color: #c2410c;">
+
+                                ₹{{ fine_payment.amount }}
+
+                            </strong>
+
+                        </td>
+
+
+                        <!-- PAYMENT DATE -->
+
+                        <td>
+
+                            {{ fine_payment.payment_date|date:"d M Y, h:i A" }}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if fine_payment.payment_status == 'paid' %}
+
+                                <span class="user-type student">
+                                    Paid
+                                </span>
+
+                            {% else %}
+
+                                <span class="user-type overdue">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+{% if fine_payment.payment_status == 'pending' %}
+
+    <form
+        method="POST"
+        action="{% url 'confirm_fine_payment' fine_payment.id %}"
+        style="display: inline;"
+    >
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="user-edit-btn"
+            onclick="return confirm('Are you sure you want to confirm this fine payment?');"
+        >
+            Confirm Payment
+        </button>
+
+    </form>
+
+{% else %}
+                                <span>
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="empty-message"
+                        >
+
+                            No fine payments found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

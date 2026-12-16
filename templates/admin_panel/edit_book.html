@@ -1,0 +1,332 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block content %}
+
+<section class="admin-form-page">
+
+    <div class="admin-form-container">
+
+        <div class="admin-form-header">
+
+            <p>LIBRARY MANAGEMENT</p>
+
+            <h1>
+                Edit <span>Book</span>
+            </h1>
+
+            <p>
+                Update the information of this library book.
+            </p>
+
+        </div>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="admin-book-form"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- Book Information -->
+
+            <div class="form-section">
+
+                <h2>📚 Book Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Book Title
+                        </label>
+
+                        <input
+                            type="text"
+                            name="title"
+                            value="{{ book.title }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Author
+                        </label>
+
+                        <input
+                            type="text"
+                            name="author"
+                            value="{{ book.author }}"
+                            required
+                        >
+
+                    </div>
+                    <div class="form-group">
+    <label for="edition">Book Edition *</label>
+
+    <input
+        type="text"
+        id="edition"
+        name="edition"
+        class="form-control"
+        value="{{ book.edition|default:'' }}"
+        placeholder="Enter edition (e.g., 1st Edition)"
+        required
+    >
+</div>
+
+                    <div class="form-group">
+
+                        <label>
+                            ISBN
+                        </label>
+
+                        <input
+                            type="text"
+                            name="isbn"
+                            value="{{ book.isbn }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select
+                            name="category"
+                            required
+                        >
+
+                            {% for category in categories %}
+
+                                <option
+                                    value="{{ category.id }}"
+                                    {% if category.id == book.category.id %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ category.name }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Publisher
+                        </label>
+
+                        <input
+                            type="text"
+                            name="publisher"
+                            value="{{ book.publisher }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Publication Year
+                        </label>
+
+                        <input
+                            type="number"
+                            name="publication_year"
+                            value="{{ book.publication_year|default:'' }}"
+                            min="1000"
+                            max="2100"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="form-section">
+
+                <h2>📝 Description</h2>
+
+                <div class="form-group">
+
+                    <textarea
+                        name="description"
+                        rows="5"
+                    >{{ book.description }}</textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- Cover Image -->
+
+            <div class="form-section">
+
+                <h2>🖼️ Book Cover</h2>
+
+                {% if book.cover_image %}
+
+                    <div style="margin-bottom: 15px;">
+
+                        <img
+                            src="{{ book.cover_image.url }}"
+                            alt="{{ book.title }}"
+                            style="
+                                width: 90px;
+                                height: 120px;
+                                object-fit: cover;
+                                border-radius: 8px;
+                            "
+                        >
+
+                    </div>
+
+                {% endif %}
+
+                <div class="form-group">
+
+                    <label>
+                        Change Cover Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="cover_image"
+                        accept="image/*"
+                    >
+
+                    <small>
+                        Leave empty to keep the current cover.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Inventory -->
+
+            <div class="form-section">
+
+                <h2>📦 Inventory</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Total Copies
+                        </label>
+
+                        <input
+                            type="number"
+                            name="total_copies"
+                            value="{{ book.total_copies }}"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Rental -->
+
+            <div class="form-section">
+
+                <h2>💰 Rental Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Rental Price (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="rental_price"
+                            value="{{ book.rental_price }}"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Rental Period (Days)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="rental_period_days"
+                            value="{{ book.rental_period_days }}"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="form-actions">
+
+                <a
+                    href="{% url 'manage_books' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="save-book-btn"
+                >
+                    💾 Update Book
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

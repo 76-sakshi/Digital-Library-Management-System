@@ -1,0 +1,217 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+
+{% block content %}
+
+<section class="admin-category-page">
+
+    <div class="admin-category-container">
+
+        <!-- Header -->
+        <div class="admin-category-header">
+
+            <div>
+                <p class="admin-label">LIBRARY MANAGEMENT</p>
+
+                <h1>
+                    Manage <span>Categories</span>
+                </h1>
+
+                <p>
+                    Add and manage book categories in your digital library.
+                </p>
+            </div>
+
+            <a
+                href="{% url 'admin_dashboard' %}"
+                class="back-dashboard-btn"
+            >
+                ← Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- Add Category -->
+
+        <div class="category-add-card">
+
+            <div class="category-card-title">
+                <h2>➕ Add New Category</h2>
+                <p>Create a category for organizing library books.</p>
+            </div>
+
+            <form
+                method="POST"
+                action="{% url 'add_category' %}"
+                class="category-form"
+            >
+
+                {% csrf_token %}
+
+                <div class="category-form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Category Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="e.g. Computer Science"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            name="description"
+                            placeholder="Short category description"
+                        >
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="add-category-btn"
+                >
+                    Add Category
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Existing Categories -->
+
+        <div class="category-list-card">
+
+            <div class="category-list-header">
+
+                <div>
+                    <h2>Existing Categories</h2>
+                    <p>
+                        Categories currently available in the library.
+                    </p>
+                </div>
+
+                <div class="category-count">
+                    {{ categories|length }} Categories
+                </div>
+
+            </div>
+
+
+            <div class="category-table-wrapper">
+
+                <table class="category-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Books</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for category in categories %}
+
+                        <tr>
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ category.name }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {% if category.description %}
+                                    {{ category.description }}
+                                {% else %}
+                                    <span class="no-description">
+                                        No description
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ category.books.count }}
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="category-action-btn"
+                                    disabled
+                                >
+                                    Manage
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="empty-category"
+                            >
+                                <div>
+                                    📚
+                                </div>
+
+                                <h3>
+                                    No Categories Yet
+                                </h3>
+
+                                <p>
+                                    Add your first category using the form above.
+                                </p>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

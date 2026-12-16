@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="register-page">
+
+    <div class="register-container">
+
+        <!-- LEFT SIDE -->
+        <div class="register-info">
+
+            <img
+                src="{% static 'images/Sankalchand_Patel_University_logo.png' %}"
+                alt="University Logo"
+                class="register-logo"
+            >
+
+            <h1>Digital Library</h1>
+
+            <p>
+                Create your account and start exploring
+                a world of knowledge.
+            </p>
+
+            <div class="register-line"></div>
+
+            <div class="register-benefits">
+
+                <div class="benefit">
+                    <span>📚</span>
+                    <p>Access a wide collection of books</p>
+                </div>
+
+                <div class="benefit">
+                    <span>🕒</span>
+                    <p>Manage your borrowing history</p>
+                </div>
+
+                <div class="benefit">
+                    <span>👥</span>
+                    <p>Available for Students and Teachers</p>
+                </div>
+
+            </div>
+
+            <div class="register-tagline">
+                KNOWLEDGE &nbsp; | &nbsp; LEARN &nbsp; | &nbsp; GROW
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="register-form-box">
+
+            <div class="register-heading">
+                <h2>Create Your Account</h2>
+
+                <p>
+                    Join the Digital Library and start your learning journey.
+                </p>
+            </div>
+
+
+            <form id="registerForm" method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- USER TYPE -->
+                <div class="field-full">
+
+                    <label>
+                        User Type <span>*</span>
+                    </label>
+
+                    <div class="user-type">
+
+                        <label class="type-card active">
+
+                            <input
+                                type="radio"
+                                name="user_type"
+                                value="student"
+                                checked
+                            >
+
+                            <div class="type-content">
+                                <div class="type-icon">🎓</div>
+
+                                <div>
+                                    <strong>Student</strong>
+                                </div>
+                            </div>
+
+                        </label>
+
+
+                        <label class="type-card">
+
+                            <input
+                                type="radio"
+                                name="user_type"
+                                value="teacher"
+                            >
+
+                            <div class="type-content">
+                                <div class="type-icon">👨‍🏫</div>
+
+                                <div>
+                                    <strong>Facluty Staff</strong>
+                                </div>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FULL NAME -->
+                <div class="field-full">
+
+                    <label for="fullname">
+                        Full Name <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- USERNAME + EMAIL -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Create a username"
+                            required
+                        >
+
+                        <small id="usernameError"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address <span>*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ENROLLMENT + PHONE -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="enrollment" id="enrollmentLabel">
+    ERP Number
+</label>
+
+<input
+    type="text"
+    id="enrollment"
+    name="enrollment"
+    required
+    placeholder="Enter your ERP Number"
+>
+                        <small id="enrollmentError"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number <span>*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            maxlength="10"
+                            inputmode="numeric"
+                            required
+                        >
+
+                        <small id="phoneError"></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD + CONFIRM PASSWORD -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password <span>*</span>
+                        </label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('password', this)"
+                            >
+                                👁
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password <span>*</span>
+                        </label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirm_password"
+                                placeholder="Confirm your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('confirmPassword', this)"
+                            >
+                                👁
+                            </button>
+
+                        </div>
+
+                        <small id="passwordError"></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TERMS -->
+                <div class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    <label for="terms">
+                        I agree to the
+                        <a href="#">Terms & Conditions</a>
+                        and
+                        <a href="#">Privacy Policy</a>
+                    </label>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+                <button
+                    type="submit"
+                    class="register-btn"
+                >
+                    Register
+                    <span>→</span>
+                </button>
+
+
+                <!-- LOGIN -->
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Login Here
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const userType = document.querySelector(
+        'input[name="user_type"]:checked'
+    );
+
+    const userTypeInputs = document.querySelectorAll(
+        'input[name="user_type"]'
+    );
+
+    const enrollmentLabel = document.getElementById(
+        "enrollmentLabel"
+    );
+
+    const enrollmentInput = document.getElementById(
+        "enrollment"
+    );
+
+    function updateEnrollmentField() {
+
+        const selectedType = document.querySelector(
+            'input[name="user_type"]:checked'
+        );
+
+        if (!selectedType) return;
+
+        if (selectedType.value === "teacher") {
+            enrollmentLabel.textContent = "Employee ID";
+            enrollmentInput.placeholder = "Enter your Employee ID";
+            enrollmentInput.maxLength = 6;
+        } else {
+            enrollmentLabel.textContent = "ERP Number";
+            enrollmentInput.placeholder = "Enter your ERP Number";
+            enrollmentInput.maxLength = 12;
+        }
+    }
+
+    userTypeInputs.forEach(function (input) {
+        input.addEventListener("change", updateEnrollmentField);
+    });
+
+    updateEnrollmentField();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,450 @@
+{% extends 'admin_panel/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <!-- HEADER -->
+
+    <div class="admin-dashboard-header">
+
+        <div>
+            <p class="admin-label">
+                ADMINISTRATION
+            </p>
+
+            <h1>
+                Admin <span>Dashboard</span>
+            </h1>
+
+            <p>
+                Manage your university digital library from one place.
+            </p>
+        </div>
+
+        <div class="admin-user">
+
+            <div class="admin-avatar">
+                {{ user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>
+                    {{ user.username }}
+                </strong>
+
+                <small>
+                    Administrator
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="admin-stats">
+
+        <!-- USERS -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon users">
+                👥
+            </div>
+
+            <div>
+                <span>
+                    Total Users
+                </span>
+
+                <h2>
+                    {{ total_users }}
+                </h2>
+            </div>
+
+        </div>
+
+
+        <!-- BOOKS -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon books">
+                📚
+            </div>
+
+            <div>
+                <span>
+                    Total Books
+                </span>
+
+                <h2>
+                    {{ total_books }}
+                </h2>
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon categories">
+                📂
+            </div>
+
+            <div>
+                <span>
+                    Categories
+                </span>
+
+                <h2>
+                    {{ total_categories }}
+                </h2>
+            </div>
+
+        </div>
+
+
+        <!-- AVAILABLE -->
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon available">
+                ✓
+            </div>
+
+            <div>
+                <span>
+                    Available Copies
+                </span>
+
+                <h2>
+                    {{ available_books }}
+                </h2>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="admin-dashboard-grid">
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="admin-panel-card">
+
+            <div class="panel-card-header">
+
+                <div>
+                    <h2>
+                        Quick Actions
+                    </h2>
+
+                    <p>
+                        Manage your library
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+<a href="{% url 'add_book' %}" class="quick-action">
+
+                    <span>➕</span>
+
+                    <div>
+                        <strong>
+                            Add New Book
+                        </strong>
+
+                        <small>
+                            Add a book to the library
+                        </small>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'manage_books' %}" class="quick-action">
+
+                    <span>📚</span>
+
+                    <div>
+                        <strong>
+                            Manage Books
+                        </strong>
+
+                        <small>
+                            View and edit books
+                        </small>
+                    </div>
+
+                </a>
+<a href="{% url 'manage_categories' %}" class="quick-action">
+
+                    <span>📂</span>
+
+                    <div>
+                        <strong>
+                            Manage Categories
+                        </strong>
+
+                        <small>
+                            Add or edit categories
+                        </small>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'manage_users' %}" class="quick-action">
+
+                    <span>👥</span>
+
+                    <div>
+                        <strong>
+                            Manage Users
+                        </strong>
+
+                        <small>
+                            View students and teachers
+                        </small>
+                    </div>
+
+                </a>
+   <a href="{% url 'manage_payments' %}" class="quick-action">
+
+    <span>💳</span>
+
+    <div>
+        <strong>
+            Manage Payments
+        </strong>
+
+        <small>
+            View and confirm rental payments
+        </small>
+    </div>
+
+</a>
+<a href="{% url 'manage_borrowings' %}" class="quick-action">
+
+    <span>📚</span>
+
+    <div>
+        <strong>
+            Manage Borrowings
+        </strong>
+
+        <small>
+            View borrowed and returned books
+        </small>
+    </div>
+
+</a>
+<a href="{% url 'library_settings' %}" class="quick-action">
+    <span>⚙️</span>
+    <div>
+        <strong>Library Settings</strong>
+        <small>Manage overdue fine settings</small>
+    </div>
+</a>
+<a href="{% url 'manage_fine_payments' %}" class="quick-action">
+
+    <span>💰</span>
+
+    <div>
+        <strong>Fine Payments</strong>
+
+        <small>
+            View and confirm overdue fine payments
+        </small>
+    </div>
+
+</a>
+</div>
+
+        </div>
+
+
+        <!-- ADMIN INFORMATION -->
+
+        <div class="admin-panel-card">
+
+            <div class="panel-card-header">
+
+                <div>
+                    <h2>
+                        Admin Information
+                    </h2>
+
+                    <p>
+                        Current administrator
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-information">
+
+                <div class="information-row">
+
+                    <span>
+                        Username
+                    </span>
+
+                    <strong>
+                        {{ user.username }}
+                    </strong>
+
+                </div>
+
+
+                <div class="information-row">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        {{ user.email|default:"Not provided" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="information-row">
+
+                    <span>
+                        Staff Status
+                    </span>
+
+                    <strong class="status-active">
+                        Active
+                    </strong>
+
+                </div>
+
+
+                <div class="information-row">
+
+                    <span>
+                        Last Login
+                    </span>
+
+                    <strong>
+                        {{ user.last_login|date:"d M Y, h:i A" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MANAGEMENT MENU -->
+
+    <div class="admin-management">
+
+        <h2>
+            Library Management
+        </h2>
+
+        <p>
+            More management options will appear here as we build
+            the system.
+        </p>
+
+
+        <div class="management-grid">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Books
+                </h3>
+
+                <p>
+                    Add, edit, delete and manage library books.
+                </p>
+
+            </div>
+
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Users
+                </h3>
+
+                <p>
+                    Manage registered students and teachers.
+                </p>
+
+            </div>
+
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    🔄
+                </div>
+
+                <h3>
+                    Borrowing
+                </h3>
+
+                <p>
+                    Manage rented, returned and overdue books.
+                </p>
+
+            </div>
+
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    💳
+                </div>
+
+                <h3>
+                    Payments
+                </h3>
+
+                <p>
+                    View rental payments and transaction records.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

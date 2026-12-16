@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="rent-page">
+
+    <div class="rent-container">
+
+        <div class="rent-book-image">
+
+            {% if book.cover_image %}
+
+                <img
+                    src="{{ book.cover_image.url }}"
+                    alt="{{ book.title }}"
+                >
+
+            {% else %}
+
+                <div class="rent-no-cover">
+                    📚
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="rent-book-details">
+
+            <span class="rent-category">
+                {{ book.category.name }}
+            </span>
+
+            <h1>{{ book.title }}</h1>
+
+            <p class="rent-author">
+                By {{ book.author }}
+            </p>
+
+            <p class="rent-isbn">
+                ISBN: {{ book.isbn }}
+            </p>
+
+            <div class="rent-description">
+                {{ book.description }}
+            </div>
+
+
+            <div class="rent-info">
+
+                <div>
+                    <span>Rental Price</span>
+                    <strong>₹{{ book.rental_price }}</strong>
+                </div>
+
+                <div>
+                    <span>Rental Period</span>
+                    <strong>{{ book.rental_period_days }} Days</strong>
+                </div>
+
+                <div>
+                    <span>Available Copies</span>
+                    <strong>
+                        {{ book.available_copies }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+<form
+    method="POST"
+    class="rent-form"
+>
+    {% csrf_token %}
+                <div class="date-fields">
+
+                    <div class="date-field">
+
+                        <label for="start_date">
+                            Start Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="start_date"
+                            name="start_date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="date-field">
+
+                        <label for="return_date">
+                            Return Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="return_date"
+                            name="return_date"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="rental-calculation">
+
+                    <div>
+                        <span>Rental Days</span>
+                        <strong id="rental-days">
+                            0 days
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Total Amount</span>
+                        <strong id="rental-amount">
+                            ₹0
+                        </strong>
+                    </div>
+
+                </div>
+
+<button
+    type="submit"
+    class="proceed-payment-btn"
+    id="proceed-payment"
+>
+    Proceed to Payment
+</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const startDate = document.getElementById("start_date");
+const returnDate = document.getElementById("return_date");
+
+const rentalDays = document.getElementById("rental-days");
+const rentalAmount = document.getElementById("rental-amount");
+
+const price = Number("{{ book.rental_price }}");
+const period = Number("{{ book.rental_period_days }}");
+
+function calculateRental() {
+
+    if (!startDate.value || !returnDate.value) {
+        rentalDays.textContent = "0 days";
+        rentalAmount.textContent = "₹0";
+        return;
+    }
+
+    const start = new Date(startDate.value);
+    const end = new Date(returnDate.value);
+
+    const difference =
+        end.getTime() - start.getTime();
+
+    const days =
+        Math.ceil(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+    if (days <= 0) {
+
+        rentalDays.textContent = "Invalid dates";
+        rentalAmount.textContent = "₹0";
+
+        return;
+    }
+
+    const periods =
+        Math.ceil(days / period);
+
+    const amount =
+        periods * price;
+
+    rentalDays.textContent =
+        days + (days === 1 ? " day" : " days");
+
+    rentalAmount.textContent =
+        "₹" + amount.toFixed(2);
+}
+
+startDate.addEventListener(
+    "change",
+    calculateRental
+);
+
+returnDate.addEventListener(
+    "change",
+    calculateRental
+);
+
+
+/* Prevent past start dates */
+
+const today =
+    new Date().toISOString().split("T")[0];
+
+startDate.min = today;
+
+
+/* Return date cannot be before start date */
+
+startDate.addEventListener(
+    "change",
+    function () {
+
+        returnDate.min = startDate.value;
+
+        if (
+            returnDate.value &&
+            returnDate.value < startDate.value
+        ) {
+            returnDate.value = "";
+        }
+
+        calculateRental();
+    }
+);
+
+</script>
+
+{% endblock %}

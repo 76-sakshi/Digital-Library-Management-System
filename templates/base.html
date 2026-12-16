@@ -1,0 +1,130 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Sankalchand Patel University Digital Library
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/navbar.css' %}?v=6">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}?v=99">
+
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <!-- Logo + Name -->
+        <a href="/" class="brand">
+
+            <img src="{% static 'images/Sankalchand_Patel_University_logo.png' %}"
+                 alt="University Logo">
+
+            <div class="brand-text">
+                <h1>SANKALCHAND PATEL UNIVERSITY</h1>
+                <h2>DIGITAL LIBRARY MANAGEMENT</h2>
+                <p>KNOWLEDGE | LEARN | GROW</p>
+            </div>
+
+        </a>
+<nav class="nav-menu" id="navMenu">
+<a href="/" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+    Home
+</a>
+
+<a href="{% url 'categories' %}" class="{% if request.resolver_match.url_name == 'categories' or request.resolver_match.url_name == 'category_books' %}active{% endif %}">
+    Categories
+</a>
+
+<a href="{% url 'books' %}" class="{% if request.resolver_match.url_name == 'books' or request.resolver_match.url_name == 'rent_book' %}active{% endif %}">
+    Books
+</a>
+{% if user.is_authenticated %}
+    <a href="{% url 'my_borrowings' %}">
+        My Borrowings
+    </a>
+{% endif %}
+    <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+    About
+</a>
+
+    {% if user.is_authenticated %}
+
+        <span class="welcome-user">
+            Welcome, {{ user.username }}
+        </span>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+        <a href="{% url 'register' %}" class="register">
+            Register
+        </a>
+
+    {% endif %}
+
+</nav>
+<button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    {% if messages %}
+
+        <div class="site-messages">
+
+            {% for message in messages %}
+
+                <div class="site-message {{ message.tags }}">
+                    {{ message }}
+
+                    <button
+                        type="button"
+                        onclick="this.parentElement.remove()"
+                    >
+                        ×
+                    </button>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<script src="{% static 'js/main.js' %}?v=3"></script>
+
+</body>
+</html>

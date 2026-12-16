@@ -1,0 +1,175 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Library Admin</title>
+
+    <!-- Existing website CSS -->
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}?v=8">
+
+    <!-- Admin-only navbar CSS -->
+    <link rel="stylesheet"
+          href="{% static 'css/admin_navbar.css' %}?v=1">
+
+</head>
+
+<body>
+
+    <!-- ADMIN NAVBAR -->
+
+    <header class="admin-navbar">
+
+        <div class="admin-nav-container">
+
+            <!-- BRAND -->
+
+            <a href="{% url 'admin_dashboard' %}"
+               class="admin-brand"><div class="admin-logo">
+    <img
+        src="{% static 'images/Sankalchand_Patel_University_logo.png' %}"
+        alt="Sankalchand Patel University Logo"
+    >
+</div>
+
+                <div class="admin-brand-text">
+
+                    <strong>
+                        Library Admin
+                    </strong>
+
+                    <span>
+                        Sankalchand Patel College
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- MOBILE MENU -->
+
+            <button
+                type="button"
+                class="admin-menu-toggle"
+                id="adminMenuToggle"
+            >
+                ☰
+            </button>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="admin-nav"
+                 id="adminNav">
+
+                <a href="{% url 'admin_dashboard' %}"
+                   class="admin-nav-link">
+
+                    <span>⌂</span>
+                    Dashboard
+
+                </a>
+
+
+                <a href="{% url 'manage_books' %}"
+                   class="admin-nav-link">
+
+                    <span>▣</span>
+                    Books
+
+                </a>
+
+
+                <a href="{% url 'manage_users' %}"
+                   class="admin-nav-link">
+
+                    <span>♙</span>
+                    Users
+
+                </a>
+
+
+                <a href="{% url 'manage_borrowings' %}"
+                   class="admin-nav-link">
+
+                    <span>↻</span>
+                    Borrowings
+
+                </a>
+
+
+                <a href="{% url 'manage_payments' %}"
+                   class="admin-nav-link">
+
+                    <span>▤</span>
+                    Payments
+
+                </a>
+
+
+                <a href="{% url 'library_settings' %}"
+                   class="admin-nav-link">
+
+                    <span>⚙</span>
+                    Settings
+
+                </a>
+
+
+                <div class="admin-nav-divider"></div>
+
+<a href="{% url 'admin_logout' %}"
+   class="admin-logout">
+                    <span>↪</span>
+                    Logout
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <main>
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <script src="{% static 'js/admin_navbar.js' %}?v=1"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="categories-page">
+
+    <div class="categories-header">
+
+        <p class="section-small">DIGITAL LIBRARY</p>
+
+        <h1>Book <span>Categories</span></h1>
+
+        <p>
+            Browse our collection by subject and category.
+        </p>
+
+    </div>
+
+
+    <div class="categories-grid">
+
+        {% for category in categories %}
+
+        <a
+            href="{% url 'category_books' category.id %}"
+            class="category-card"
+        >
+
+            <div class="category-icon">
+                📚
+            </div>
+
+            <h2>{{ category.name }}</h2>
+
+            <p>
+                {{ category.description|default:"Explore books in this category." }}
+            </p>
+
+            <span class="view-category">
+                View Books →
+            </span>
+
+        </a>
+
+        {% empty %}
+
+        <div class="empty-books">
+            <h2>No categories available</h2>
+            <p>Categories added by the administrator will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

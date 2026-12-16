@@ -1,0 +1,314 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    width: 100%;
+    height: 125px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+.nav-container {
+    width: 94%;
+    max-width: 1500px;
+
+    height: 100%;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* ================= BRAND ================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    text-decoration: none;
+}
+
+
+.brand img {
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+
+    object-fit: contain;
+
+    border: 2px solid #c99527;
+
+    padding: 4px;
+}
+
+
+.brand-text h1 {
+    color: #123e68;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+.brand-text h2 {
+    color: #c58d20;
+
+    font-size: 19px;
+
+    margin-top: 5px;
+
+    white-space: nowrap;
+}
+
+
+.brand-text p {
+    color: #778899;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-top: 8px;
+}
+
+
+/* ================= MENU ================= */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.nav-menu a {
+    color: #30465a;
+
+    text-decoration: none;
+
+    padding: 13px 16px;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+.nav-menu a:hover {
+    background: #f1f6fb;
+
+    color: #123e68;
+}
+
+
+.nav-menu a.active {
+    background: #f1f6fb;
+
+    color: #123e68;
+
+    border-bottom: 3px solid #c99527;
+}
+
+
+.nav-menu .register {
+    background: #c99527;
+
+    color: white;
+
+    margin-left: 5px;
+}
+
+
+.nav-menu .register:hover {
+    background: #a97916;
+
+    color: white;
+}
+
+
+/* ================= MOBILE BUTTON ================= */
+
+.menu-btn {
+    display: none;
+
+    border: none;
+
+    background: #f1f5f9;
+
+    color: #123e68;
+
+    font-size: 26px;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1150px) {
+
+    .navbar {
+        height: 105px;
+    }
+
+    .brand img {
+        width: 68px;
+        height: 68px;
+    }
+
+    .brand-text h1 {
+        font-size: 17px;
+    }
+
+    .brand-text h2 {
+        font-size: 14px;
+    }
+
+    .brand-text p {
+        font-size: 8px;
+    }
+
+    .nav-menu {
+        gap: 2px;
+    }
+
+    .nav-menu a {
+        padding: 10px 11px;
+        font-size: 13px;
+    }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        height: 80px;
+    }
+
+    .brand img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .brand-text h1 {
+        font-size: 13px;
+    }
+
+    .brand-text h2 {
+        font-size: 11px;
+    }
+
+    .brand-text p {
+        display: none;
+    }
+
+
+    .menu-btn {
+        display: block;
+    }
+
+
+    .nav-menu {
+
+        position: absolute;
+
+        top: 80px;
+        left: 0;
+
+        width: 100%;
+
+        background: white;
+
+        padding: 15px;
+
+        display: none;
+
+        flex-direction: column;
+
+        gap: 5px;
+
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+
+    .nav-menu a {
+        width: 100%;
+
+        text-align: center;
+
+        padding: 13px;
+    }
+
+
+    .nav-menu .register {
+        margin-left: 0;
+    }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 500px) {
+
+    .nav-container {
+        width: 92%;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .brand-text h1 {
+        font-size: 11px;
+    }
+
+    .brand-text h2 {
+        font-size: 9px;
+    }
+}
