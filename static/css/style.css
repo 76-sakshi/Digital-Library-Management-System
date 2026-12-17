@@ -612,7 +612,7 @@
             rgba(10, 48, 82, 0.78),
             rgba(18, 62, 104, 0.88)
         ),
-        url("../images/university.png");
+        url("../images/university.jpg");
 
     background-size: cover;
     background-position: center;
@@ -680,7 +680,7 @@
             rgba(10, 45, 75, 0.55),
             rgba(10, 45, 75, 0.55)
         ),
-        url("../images/login-background.jpg");
+        url("../images/login.jpg");
 
     background-size: cover;
     background-position: center;
@@ -731,7 +731,7 @@
             rgba(5, 48, 82, 0.88),
             rgba(8, 55, 95, 0.94)
         ),
-        url("../images/university.png");
+        url("../images/university.jpg");
 
     background-size: cover;
     background-position: center;
@@ -4602,7 +4602,7 @@
     font-weight: 600;
 }
 /* Book Edition Styling */
-.books-page .book-card .book-info .book-edition {
+.book-edition {
     color: #526576;
     font-size: 14px;
-    margin-bottom: 8px;
+    margin-bottom: 8px;}

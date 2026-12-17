@@ -1,1 +1,1 @@
-web: gunicorn library_management.wsgi:application
+web: gunicorn library_system.wsgi:application
