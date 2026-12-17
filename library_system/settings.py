@@ -30,10 +30,10 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = os.environ.get(
-    'https://digital-library-management-system-djgh.onrender.com/',
+    'https://digital-library-management-system-f5kh.onrender.com/',
     '127.0.0.1,localhost'
 ).split(',')
-CSRF_TRUSTED_ORIGINS =['https://digital-library-management-system-djgh.onrender.com/']
+CSRF_TRUSTED_ORIGINS =['https://digital-library-management-system-f5kh.onrender.com/',]
 # SECURITY WARNING: don't run with debug turned on in production!
 # Application definition
 
