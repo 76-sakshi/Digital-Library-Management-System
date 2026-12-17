@@ -28,12 +28,20 @@ SECRET_KEY = os.environ.get(
 )
 
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
-ALLOWED_HOSTS = os.environ.get(
-    'https://digital-library-management-system-f5kh.onrender.com/',
-    '127.0.0.1,localhost'
-).split(',')
-CSRF_TRUSTED_ORIGINS =['https://digital-library-management-system-f5kh.onrender.com/',]
+render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+
+if render_host:
+    ALLOWED_HOSTS.append(render_host)
+
+extra_hosts = os.environ.get('ALLOWED_HOSTS', '')
+
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in extra_hosts.split(',')
+    if host.strip()
+)
 # SECURITY WARNING: don't run with debug turned on in production!
 # Application definition
 
